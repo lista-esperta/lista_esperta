@@ -1,0 +1,530 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lista Esperta: onde a sua lista sai mais barata</title>
+<meta name="description" content="O Lista Esperta compara a sua lista de compras inteira entre os supermercados perto de você e mostra onde ela sai mais barata hoje. Grátis e sem cadastro.">
+<meta property="og:title" content="Lista Esperta">
+<meta property="og:description" content="Monte a lista, diga onde você está e veja em qual supermercado por perto ela sai mais barata.">
+<meta property="og:image" content="logo_lista_esperta.webp">
+<meta name="theme-color" content="#0754e0">
+<link rel="icon" href="icon_lista_esperta.ico">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Barlow:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
+<style>
+:root {
+  --brand: #0754e0;
+  --brand-strong: #1363f4;
+  --brand-soft: #e4ecfd;
+  --brand-line: #c5d4f3;
+  --accent: #feb204;
+  --accent-soft: #fff3d1;
+  --paper: #f5f8fe;
+  --surface: #ffffff;
+  --ink: #10224a;
+  --ink-soft: #46567c;
+  --line: #d3ddf1;
+  --danger: #b3261e;
+  --success: #1d7a46;
+  --on-brand: #ffffff;
+  --display: "Barlow Condensed", "Arial Narrow", sans-serif;
+  --body: "Barlow", system-ui, sans-serif;
+  --wrap: 1120px;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --brand: #6b9bff;
+    --brand-strong: #8eb6ff;
+    --brand-soft: #16284d;
+    --brand-line: #2a3f6e;
+    --accent-soft: #3a2c0c;
+    --paper: #0a1430;
+    --surface: #111d3d;
+    --ink: #e8eefc;
+    --ink-soft: #a9b7d8;
+    --line: #26375f;
+    --danger: #f2a49e;
+    --success: #6fd39b;
+    --on-brand: #0a1430;
+  }
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } *, *::before, *::after { animation: none !important; transition: none !important; } }
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font: 400 1.125rem/1.6 var(--body);
+  -webkit-font-smoothing: antialiased;
+}
+img { max-width: 100%; display: block; }
+a { color: var(--brand); text-underline-offset: 0.2em; }
+a:focus-visible, button:focus-visible, summary:focus-visible { outline: 3px solid var(--brand-strong); outline-offset: 3px; border-radius: 4px; }
+.wrap { max-width: var(--wrap); margin: 0 auto; padding: 0 16px; }
+@media (min-width: 720px) { .wrap { padding: 0 32px; } }
+.skip { position: absolute; left: -999px; top: 8px; background: var(--surface); padding: 8px 12px; z-index: 10; }
+.skip:focus { left: 8px; }
+
+h1, h2, h3 { font-family: var(--display); line-height: 1.02; margin: 0; letter-spacing: -0.01em; }
+h2 { font-size: clamp(2.25rem, 5vw, 3.5rem); font-weight: 800; max-width: 18ch; }
+h3 { font-size: 1.6rem; font-weight: 700; }
+p { margin: 0; }
+.lead { font-size: 1.25rem; color: var(--ink-soft); max-width: 58ch; }
+section { padding: 88px 0; }
+.section-head { display: grid; gap: 16px; margin-bottom: 48px; }
+
+/* Header */
+.top { padding: 20px 0; }
+.top .wrap { display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+.brand { display: flex; align-items: center; gap: 10px; text-decoration: none; color: var(--ink); font: 700 1.5rem/1 var(--display); }
+.brand img { width: 44px; height: auto; }
+.top nav { display: flex; gap: 20px; font-weight: 600; font-size: 1rem; }
+.top nav a { color: var(--ink); text-decoration: none; }
+.top nav a:hover { color: var(--brand); text-decoration: underline; }
+@media (max-width: 760px) { .top nav .opt { display: none; } }
+
+/* Buttons */
+.btn { display: inline-flex; align-items: center; justify-content: center; min-height: 48px; padding: 0 22px; border-radius: 10px; font: 700 1.05rem/1 var(--body); text-decoration: none; border: 2px solid transparent; }
+.btn-primary { background: var(--brand); color: var(--on-brand); }
+.btn-primary:hover { background: var(--brand-strong); }
+.btn-ghost { border-color: var(--brand-line); color: var(--ink); background: var(--surface); }
+.btn-ghost:hover { border-color: var(--brand); }
+.actions { display: flex; flex-wrap: wrap; gap: 12px; }
+
+/* Hero */
+.hero { padding: 40px 0 96px; }
+.hero .wrap { display: grid; gap: 56px; align-items: center; }
+@media (min-width: 960px) { .hero .wrap { grid-template-columns: 1.05fr 0.95fr; } }
+.hero h1 { font-size: clamp(3rem, 8.5vw, 6.25rem); font-weight: 800; line-height: 0.92; margin-bottom: 28px; }
+.hero .ask { font: 700 clamp(1.6rem, 3.4vw, 2.3rem)/1.1 var(--display); color: var(--brand); max-width: 20ch; margin: -8px 0 24px; }
+.hero .lead { margin-bottom: 32px; }
+.hero .fine { margin-top: 18px; font-size: 0.95rem; color: var(--ink-soft); }
+
+/* The price tag: the one memorable shape, only ever holding the winning price */
+.tag {
+  --hole: 9px;
+  display: inline-flex; align-items: center; gap: 10px;
+  background: var(--accent); color: #10224a;
+  font: 800 2rem/1 var(--display);
+  padding: 12px 22px 12px 38px;
+  clip-path: polygon(22px 0, 100% 0, 100% 100%, 22px 100%, 0 50%);
+  -webkit-mask: radial-gradient(circle var(--hole) at 22px 50%, transparent 98%, #000);
+          mask: radial-gradient(circle var(--hole) at 22px 50%, transparent 98%, #000);
+  white-space: nowrap;
+}
+.tag small { font: 600 0.95rem/1 var(--body); }
+
+/* Hero mock: the actual answer the app gives */
+.answer { background: var(--surface); border: 1px solid var(--line); border-radius: 18px; padding: 22px; box-shadow: 0 24px 60px -30px rgba(7, 84, 224, 0.45); }
+.answer-q { font-size: 0.95rem; color: var(--ink-soft); margin-bottom: 14px; }
+.answer-list { display: flex; flex-wrap: wrap; gap: 6px; margin: 0 0 20px; padding: 0; list-style: none; }
+.answer-list li { background: var(--brand-soft); color: var(--ink); border-radius: 999px; padding: 4px 12px; font-size: 0.92rem; font-weight: 500; }
+.store { border-top: 1px solid var(--line); padding: 14px 0; display: grid; grid-template-columns: auto 1fr auto; gap: 4px 14px; align-items: center; }
+.store .rank { font: 800 1.5rem/1 var(--display); color: var(--ink-soft); width: 1.2em; }
+.store b { font-weight: 700; display: block; }
+.store .meta { font-size: 0.9rem; color: var(--ink-soft); }
+.store .price { font: 700 1.35rem/1 var(--display); }
+.store.win { border-top: 0; padding-top: 4px; }
+.store.win .rank { color: var(--brand); }
+.store.win .price { grid-column: 1 / -1; margin-top: 10px; }
+.store .missing { color: var(--danger); font-weight: 600; }
+.answer-foot { font-size: 0.85rem; color: var(--ink-soft); border-top: 1px solid var(--line); padding-top: 12px; }
+
+/* Who */
+.who { background: var(--surface); border-block: 1px solid var(--line); }
+.who-grid { display: grid; gap: 40px; }
+@media (min-width: 800px) { .who-grid { grid-template-columns: 1fr 1fr; gap: 64px; } }
+.who-grid h3 { margin-bottom: 12px; }
+.who-grid ul { margin: 16px 0 20px; padding-left: 1.2em; color: var(--ink-soft); }
+.who-grid li + li { margin-top: 6px; }
+
+/* Steps: a real sequence, so numbered */
+.steps { list-style: none; margin: 0; padding: 0; display: grid; gap: 32px; counter-reset: step; }
+@media (min-width: 860px) { .steps { grid-template-columns: repeat(3, 1fr); } }
+.steps li { counter-increment: step; border-top: 4px solid var(--brand); padding-top: 18px; }
+.steps li::before { content: counter(step); font: 800 3.5rem/1 var(--display); color: var(--brand); display: block; margin-bottom: 10px; }
+.steps h3 { margin-bottom: 10px; }
+.steps p { color: var(--ink-soft); }
+
+/* Firecrawl: the sponsor's part, shown as the actual pipeline */
+.fc { background: var(--brand); color: #fff; }
+.fc h2, .fc h3 { color: #fff; }
+.fc .lead { color: #dbe6ff; }
+.fc a { color: #fff; }
+@media (prefers-color-scheme: dark) { .fc { background: #0b2a6e; } }
+.pipe { list-style: none; margin: 0; padding: 0; display: grid; gap: 20px; counter-reset: pipe; }
+@media (min-width: 900px) { .pipe { grid-template-columns: repeat(4, 1fr); gap: 16px; } }
+.pipe > li { counter-increment: pipe; background: rgba(255, 255, 255, 0.08); border: 1px solid rgba(255, 255, 255, 0.22); border-radius: 14px; padding: 20px; display: flex; flex-direction: column; gap: 12px; }
+.pipe h3 { font-size: 1.35rem; }
+.pipe h3::before { content: counter(pipe) ". "; color: var(--accent); }
+.pipe p { color: #dbe6ff; font-size: 1rem; }
+.who-does { font-size: 0.85rem; font-weight: 600; color: var(--accent); }
+.snip { margin-top: auto; background: #071d4d; color: #e8eefc; border-radius: 10px; padding: 12px 14px; font: 500 0.82rem/1.5 ui-monospace, "Cascadia Code", Consolas, monospace; overflow-x: auto; white-space: pre; }
+.snip .k { color: #9bb6ee; }
+.snip .v { color: var(--accent); }
+.result-row { margin-top: auto; background: #fff; color: #10224a; border-radius: 10px; padding: 12px 14px; font-size: 0.92rem; }
+.result-row b { display: block; }
+.badge { display: inline-block; margin-top: 6px; background: var(--accent-soft); color: #6b4500; border-radius: 6px; padding: 2px 8px; font-size: 0.8rem; font-weight: 700; }
+@media (prefers-color-scheme: dark) { .badge { background: #fff3d1; } }
+.fc-notes { margin-top: 48px; display: grid; gap: 28px; }
+@media (min-width: 860px) { .fc-notes { grid-template-columns: 1.2fr 1fr; gap: 56px; } }
+.fc-notes ul { margin: 12px 0 0; padding-left: 1.2em; color: #dbe6ff; }
+.fc-notes li + li { margin-top: 8px; }
+.fc-notes code { background: rgba(255, 255, 255, 0.14); padding: 1px 6px; border-radius: 5px; font-size: 0.9em; }
+
+/* Sources table */
+.sources { width: 100%; border-collapse: collapse; background: var(--surface); border: 1px solid var(--line); border-radius: 14px; overflow: hidden; }
+.sources th, .sources td { text-align: left; padding: 16px 18px; vertical-align: top; border-top: 1px solid var(--line); }
+.sources thead th { border-top: 0; background: var(--brand-soft); font-size: 0.95rem; }
+.sources td:first-child { font-weight: 700; white-space: nowrap; }
+.sources td { color: var(--ink-soft); font-size: 1rem; }
+.sources td:first-child { color: var(--ink); }
+.table-scroll { overflow-x: auto; border-radius: 14px; }
+@media (max-width: 640px) {
+  .sources thead { display: none; }
+  .sources, .sources tbody, .sources tr, .sources td { display: block; width: 100%; }
+  .sources tr { border-top: 1px solid var(--line); padding: 14px 16px; }
+  .sources tr:first-child { border-top: 0; }
+  .sources td { border: 0; padding: 2px 0; white-space: normal !important; }
+  .sources td:first-child { font-size: 1.1rem; margin-bottom: 4px; }
+}
+.note { margin-top: 20px; font-size: 1rem; color: var(--ink-soft); max-width: 70ch; }
+
+/* Neutral */
+.neutral { display: grid; gap: 32px; }
+@media (min-width: 860px) { .neutral { grid-template-columns: 1fr 1fr; gap: 64px; align-items: start; } }
+.neutral ul { margin: 0; padding-left: 1.2em; color: var(--ink-soft); }
+.neutral li + li { margin-top: 10px; }
+.neutral li b { color: var(--ink); }
+
+/* FAQ */
+.faq { display: grid; gap: 0; border-top: 1px solid var(--line); max-width: 860px; }
+.faq details { border-bottom: 1px solid var(--line); }
+.faq summary { cursor: pointer; list-style: none; padding: 20px 40px 20px 0; position: relative; font: 700 1.3rem/1.25 var(--display); }
+.faq summary::-webkit-details-marker { display: none; }
+.faq summary::after { content: "+"; position: absolute; right: 6px; top: 16px; font: 600 1.8rem/1 var(--body); color: var(--brand); transition: transform 0.2s; }
+.faq details[open] summary::after { transform: rotate(45deg); }
+.faq details > div { padding: 0 0 22px; color: var(--ink-soft); max-width: 68ch; }
+.faq details > div p + p { margin-top: 10px; }
+
+/* Stack */
+.stack { display: grid; gap: 12px 40px; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); margin: 0; }
+.stack dt { font-weight: 700; }
+.stack dd { margin: 0 0 12px; color: var(--ink-soft); font-size: 1rem; }
+
+/* Closing */
+.close { background: var(--surface); border-top: 1px solid var(--line); text-align: left; }
+.close .wrap { display: grid; gap: 28px; }
+@media (min-width: 860px) { .close .wrap { grid-template-columns: 1fr auto; align-items: end; } }
+
+footer { padding: 32px 0 48px; font-size: 0.95rem; color: var(--ink-soft); }
+footer .wrap { display: grid; gap: 10px; }
+footer nav { display: flex; flex-wrap: wrap; gap: 8px 20px; }
+</style>
+</head>
+<body>
+<a class="skip" href="#conteudo">Pular para o conteúdo</a>
+
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="#">
+      <img src="logo_lista_esperta.webp" alt="" width="44" height="40">
+      Lista Esperta
+    </a>
+    <nav aria-label="Seções">
+      <a class="opt" href="#como-funciona">Como funciona</a>
+      <a class="opt" href="#firecrawl">Firecrawl</a>
+      <a class="opt" href="#duvidas">Dúvidas</a>
+      <a href="https://frontlistaesperta.vercel.app">Abrir o app</a>
+    </nav>
+  </div>
+</header>
+
+<main id="conteudo">
+  <section class="hero" aria-labelledby="titulo">
+    <div class="wrap">
+      <div>
+        <h1 id="titulo">Lista Esperta</h1>
+        <p class="ask">Onde a sua lista sai mais barata, perto de você, hoje?</p>
+        <p class="lead">Você monta a lista do mercado e diz onde está. O Lista Esperta compara a lista inteira entre os supermercados perto de você e mostra onde ela sai mais barata hoje, item por item.</p>
+        <div class="actions">
+          <a class="btn btn-primary" href="https://frontlistaesperta.vercel.app">Montar minha lista</a>
+          <a class="btn btn-ghost" href="https://github.com/samirdourado/lista_esperta">Ver o código no GitHub</a>
+        </div>
+        <p class="fine">Grátis, sem cadastro, no navegador do celular ou do computador.</p>
+      </div>
+
+      <figure class="answer" aria-label="Exemplo de resposta do Lista Esperta">
+        <p class="answer-q">Sua lista, a até 3 km de você</p>
+        <ul class="answer-list">
+          <li>Arroz branco 5 kg</li><li>Feijão carioca 1 kg</li><li>Café em pó 500 g</li><li>Leite integral 1 L</li><li>Óleo de soja 900 ml</li>
+        </ul>
+        <div class="store win">
+          <span class="rank">1</span>
+          <span><b>Supermercado da esquina</b><span class="meta">1,2 km · 5 de 5 itens</span></span>
+          <span></span>
+          <span class="price"><span class="tag">R$ 68,40 <small>a lista toda</small></span></span>
+        </div>
+        <div class="store">
+          <span class="rank">2</span>
+          <span><b>Mercado do bairro</b><span class="meta">0,8 km · 5 de 5 itens</span></span>
+          <span class="price">R$ 74,15</span>
+        </div>
+        <div class="store">
+          <span class="rank">3</span>
+          <span><b>Atacarejo da avenida</b><span class="meta">2,9 km · <span class="missing">sem o café</span></span></span>
+          <span class="price">R$ 61,90</span>
+        </div>
+        <p class="answer-foot">Exemplo ilustrativo. A loja 3 parece mais barata, mas não tem um dos itens, então fica atrás de quem tem a lista completa.</p>
+      </figure>
+    </div>
+  </section>
+
+  <section class="who" aria-labelledby="para-quem">
+    <div class="wrap">
+      <div class="section-head">
+        <h2 id="para-quem">Para quem é</h2>
+        <p class="lead">Para quem faz compras e quer gastar menos sem rodar a cidade, e para o mercado de bairro que quer aparecer quando tem o melhor preço.</p>
+      </div>
+      <div class="who-grid">
+        <div>
+          <h3>Quem faz as compras</h3>
+          <p>Hoje dá para comparar o preço de um produto, mas não o da compra inteira. O mercado mais barato no arroz pode ser o mais caro no café. O Lista Esperta soma tudo e responde uma pergunta só: onde a minha lista sai mais barata, perto de mim, hoje?</p>
+          <ul>
+            <li>Escolha produtos genéricos ("Arroz branco 5 kg"), sem precisar saber a marca. Cada mercado entra com a marca mais barata que tiver.</li>
+            <li>Fotografe uma lista escrita à mão e ela vira itens.</li>
+            <li>Ajuste a distância e veja as lojas no mapa.</li>
+          </ul>
+          <a class="btn btn-primary" href="https://frontlistaesperta.vercel.app">Comparar minha lista</a>
+        </div>
+        <div>
+          <h3>Quem tem um mercado</h3>
+          <p>O lojista cadastra a loja e mantém os preços atualizados de três jeitos: um por um, por planilha ou colando o link do encarte da semana. Quando a loja é a mais barata para a lista de alguém por perto, ela aparece em primeiro.</p>
+          <ul>
+            <li>O encarte é lido sozinho pelo Firecrawl. Veja como logo abaixo.</li>
+            <li>Equipe com mais de uma pessoa, horário de funcionamento e fotos.</li>
+            <li>Ninguém paga para subir no ranking.</li>
+          </ul>
+          <a class="btn btn-ghost" href="https://frontlistaesperta.vercel.app/merchant/onboarding">Cadastrar minha loja</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="como-funciona" aria-labelledby="como-funciona-t">
+    <div class="wrap">
+      <div class="section-head">
+        <h2 id="como-funciona-t">Como funciona</h2>
+        <p class="lead">Três passos, e a resposta só muda quando você muda a distância.</p>
+      </div>
+      <ol class="steps">
+        <li>
+          <h3>Monte a lista</h3>
+          <p>Escolha por categoria (Mercearia, Bebidas, Limpeza…) ou digite e o nome se completa. Dá para marcar vários de uma vez. O que não está no catálogo entra como você escreveu.</p>
+        </li>
+        <li>
+          <h3>Diga onde você está</h3>
+          <p>O app usa o GPS do aparelho e só aceita uma leitura precisa. Se o sinal estiver fraco, ele pede o CEP. A localização fica salva no seu aparelho.</p>
+        </li>
+        <li>
+          <h3>Veja onde comprar</h3>
+          <p>As lojas aparecem em ordem pelo preço da lista toda. Abra cada uma para ver item por item, com foto, marca e preço, ou o aviso de que aquele item não foi encontrado ali.</p>
+        </li>
+      </ol>
+    </div>
+  </section>
+
+  <section id="firecrawl" class="fc" aria-labelledby="firecrawl-t">
+    <div class="wrap">
+      <div class="section-head">
+        <h2 id="firecrawl-t">O encarte do mercado vira preço com o Firecrawl</h2>
+        <p class="lead">Mercado de bairro raramente tem sistema para exportar preços, mas quase todos publicam o encarte da semana num site ou num PDF. O <a href="https://www.firecrawl.dev">Firecrawl</a> é a peça que transforma esse link em texto que o Lista Esperta consegue entender.</p>
+      </div>
+
+      <ol class="pipe">
+        <li>
+          <span class="who-does">Lojista</span>
+          <h3>Cola o link</h3>
+          <p>No painel da loja, na aba Encartes, o lojista cola o endereço do encarte: uma página do site ou um PDF.</p>
+          <div class="snip">https://mercado.exemplo/
+encarte-semana.pdf</div>
+        </li>
+        <li>
+          <span class="who-does">Firecrawl</span>
+          <h3>Lê a página</h3>
+          <p>A API pega só o conteúdo principal, já em markdown, sem menus nem anúncios. PDFs também são lidos.</p>
+          <div class="snip"><span class="k">POST</span> /v2/scrape
+<span class="k">formats:</span> [<span class="v">"markdown"</span>]
+<span class="k">onlyMainContent:</span> <span class="v">true</span></div>
+        </li>
+        <li>
+          <span class="who-does">Gemini</span>
+          <h3>Separa os produtos</h3>
+          <p>O texto vai para o Gemini, que devolve produto, preço e validade num JSON conferido campo a campo.</p>
+          <div class="snip">{ <span class="k">"produto"</span>: <span class="v">"Café Pilão 500g"</span>,
+  <span class="k">"preco"</span>: <span class="v">17.90</span>,
+  <span class="k">"ate"</span>: <span class="v">"2026-12-06"</span> }</div>
+        </li>
+        <li>
+          <span class="who-does">Lista Esperta</span>
+          <h3>Entra no ranking</h3>
+          <p>Cada item é ligado ao produto certo do catálogo, com a mesma regra das notas fiscais, e vale até o último dia do encarte.</p>
+          <div class="result-row"><b>Café em pó 500 g · R$ 17,90</b>Mercado do bairro<br><span class="badge">Encarte da loja</span></div>
+        </li>
+      </ol>
+
+      <div class="fc-notes">
+        <div>
+          <h3>Por que o Firecrawl</h3>
+          <ul>
+            <li>Sem ele, o lojista teria que digitar cada preço do encarte. Com ele, a promoção da semana entra no app em segundos, a partir do mesmo link que o mercado já publica.</li>
+            <li>Cada site de mercado é diferente. O Firecrawl devolve sempre o mesmo formato, markdown limpo, para qualquer página ou PDF. Assim o resto do processo não precisa conhecer cada site.</li>
+            <li>A chamada fica no servidor (<code>FirecrawlService</code>, no módulo <code>flyers</code> da API). A chave nunca chega ao navegador.</li>
+          </ul>
+        </div>
+        <div>
+          <h3>Cuidados no caminho</h3>
+          <ul>
+            <li>Só membros da loja importam encartes, até 5 por minuto, para não gastar a cota à toa.</li>
+            <li>Só itens com confiança de 80% ou mais viram preço na hora. O resto espera a revisão do admin.</li>
+            <li>Encarte vencido, página sem texto e link que não abre são recusados com uma mensagem clara.</li>
+            <li>Encartes que são só imagem, sem texto nem PDF, ainda não são lidos.</li>
+          </ul>
+          <p style="margin-top:16px"><a href="https://github.com/samirdourado/lista_esperta/tree/main/back_lista_esperta/src/flyers">Ver o código do módulo de encartes</a></p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section aria-labelledby="fontes">
+    <div class="wrap">
+      <div class="section-head">
+        <h2 id="fontes">De onde vêm os preços</h2>
+        <p class="lead">Nenhuma fonte cobre todos os mercados, então o app junta várias. Quando duas falam do mesmo produto na mesma loja, vale a mais confiável.</p>
+      </div>
+      <div class="table-scroll">
+        <table class="sources">
+          <thead><tr><th scope="col">Fonte</th><th scope="col">O que traz</th><th scope="col">Como chega</th></tr></thead>
+          <tbody>
+            <tr><td>Nota fiscal</td><td>O preço que alguém pagou de verdade, com data e loja.</td><td>Quem comprou envia a foto da NFC-e com o QR Code. É a fonte que mais vale.</td></tr>
+            <tr><td>Preço do lojista</td><td>O preço de prateleira informado pela própria loja.</td><td>Painel do lojista, um por um ou por planilha.</td></tr>
+            <tr><td>Encarte</td><td>As promoções da semana, com validade.</td><td>Link do encarte lido pelo Firecrawl, como explicado acima.</td></tr>
+            <tr><td><a href="https://www.precomelhor.com.br">PreçoMelhor</a></td><td>Preços de supermercados em todo o país, vindos de notas fiscais e da comunidade.</td><td>API pública e gratuita, consultada direto do seu navegador na hora da comparação.</td></tr>
+            <tr><td>Google Shopping</td><td>Uma referência: "na internet a partir de R$ X".</td><td>Pela SerpApi. Aparece ao lado, mas não entra no ranking, porque loja online não tem endereço.</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="note">Os dados de terceiros têm erros. Por isso o app descarta preços com mais de 30 dias, preços de fora do raio e preços muito distantes da mediana da região, como um feijão de 1 kg a R$ 239,99 que apareceu nos testes.</p>
+    </div>
+  </section>
+
+  <section class="who" aria-labelledby="neutro">
+    <div class="wrap neutral">
+      <div class="section-head" style="margin-bottom:0">
+        <h2 id="neutro">O ranking não está à venda</h2>
+        <p class="lead">A ordem das lojas depende só do preço da sua lista. Isso está garantido no código, não só prometido.</p>
+      </div>
+      <ul>
+        <li><b>Só o preço conta.</b> As lojas são ordenadas pelo total da lista. Em caso de empate, ganha a mais perto.</li>
+        <li><b>Quem não tem um item não leva vantagem.</b> O item que falta entra com a mediana da região, para que uma loja incompleta não pareça mais barata.</li>
+        <li><b>Anúncio fica separado.</b> O código que monta o ranking é proibido de importar o código de anúncios. Um teste automático confere que um anúncio não muda a ordem. Se houver patrocínio, ele aparece num bloco à parte, com o rótulo "Patrocinado".</li>
+        <li><b>Contas abertas.</b> Cada preço mostra de onde veio: nota fiscal, lojista, encarte ou PreçoMelhor.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section id="duvidas" aria-labelledby="duvidas-t">
+    <div class="wrap">
+      <div class="section-head">
+        <h2 id="duvidas-t">Dúvidas comuns</h2>
+      </div>
+      <div class="faq">
+        <details>
+          <summary>Preciso criar conta ou pagar alguma coisa?</summary>
+          <div><p>Não. A comparação é grátis e funciona sem cadastro. A lista fica guardada no seu aparelho.</p><p>A conta é opcional e serve para guardar listas entre aparelhos e criar alertas de preço: o app avisa quando um produto chega ao preço que você quer, perto de você.</p></div>
+        </details>
+        <details>
+          <summary>Funciona na minha cidade?</summary>
+          <div><p>Funciona em qualquer lugar do Brasil onde houver preços. A cobertura é maior nas capitais, onde o PreçoMelhor tem mais lojas. Em outros lugares, a cobertura cresce com as notas fiscais enviadas e com os lojistas cadastrados.</p><p>Se nenhuma loja tiver preço perto de você, o app diz isso e sugere aumentar a distância ou enviar uma nota.</p></div>
+        </details>
+        <details>
+          <summary>O que o app faz com a minha localização?</summary>
+          <div><p>Ela é enviada só para achar as lojas dentro da distância que você escolheu, e fica salva no seu aparelho para a próxima vez. Quando alguma busca é guardada no servidor, como as pesquisas do Google, a posição é arredondada para cerca de 1 km.</p><p>Você também pode digitar o CEP em vez de usar o GPS.</p></div>
+        </details>
+        <details>
+          <summary>É um aplicativo de loja? Preciso instalar?</summary>
+          <div><p>É um app web (PWA). Abre direto no navegador e, se você quiser, pode ser instalado na tela inicial do celular, sem passar por loja de aplicativos.</p></div>
+        </details>
+        <details>
+          <summary>Por que o preço de um item aparece como "não encontrado"?</summary>
+          <div><p>Aquela loja não tem um preço recente (dos últimos 30 dias) para nenhuma marca daquele produto no tamanho certo. O app nunca troca o tamanho: "Arroz 1 kg" não usa o preço do pacote de 5 kg.</p></div>
+        </details>
+        <details>
+          <summary>A distância conta o custo de ir até o mercado?</summary>
+          <div><p>Não. Testamos isso e a conta ficava confusa para quem usa. Hoje o ranking é só pelo preço da lista, e a distância aparece ao lado de cada loja para você decidir. O seletor de distância vai de 0,5 km a 10 km.</p></div>
+        </details>
+        <details>
+          <summary>Como o Firecrawl entra no projeto?</summary>
+          <div><p>Ele lê o encarte que o lojista publica, seja página ou PDF, e entrega o texto limpo para que os produtos e preços sejam extraídos. É assim que as promoções da semana entram na comparação sem ninguém digitar nada. O passo a passo está na <a href="#firecrawl">seção do Firecrawl</a>.</p></div>
+        </details>
+        <details>
+          <summary>Onde está o código? Posso rodar na minha máquina?</summary>
+          <div><p>O código está no <a href="https://github.com/samirdourado/lista_esperta">GitHub</a>. O README explica como subir tudo com Docker (<code>docker compose up --build</code>) e como publicar de graça na Vercel, no Render e no Neon. Cada decisão técnica está registrada em <a href="https://github.com/samirdourado/lista_esperta/blob/main/docs/DECISIONS.md">docs/DECISIONS.md</a>.</p></div>
+        </details>
+        <details>
+          <summary>O primeiro acesso está demorando. É normal?</summary>
+          <div><p>Na versão de demonstração, sim. A API roda num plano gratuito que dorme depois de 15 minutos sem uso, e o primeiro acesso leva cerca de um minuto para acordá-la. Depois disso, a resposta é rápida.</p></div>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <section class="who" aria-labelledby="tecnologia">
+    <div class="wrap">
+      <div class="section-head">
+        <h2 id="tecnologia">Do que é feito</h2>
+      </div>
+      <dl class="stack">
+        <div><dt>Front</dt><dd>Next.js 16 como PWA, publicado na Vercel. Mapas com MapLibre e OpenFreeMap.</dd></div>
+        <div><dt>API</dt><dd>NestJS com Prisma 7, publicada no Render.</dd></div>
+        <div><dt>Banco</dt><dd>PostgreSQL com PostGIS, para busca por distância, no Neon.</dd></div>
+        <div><dt>Leitura de encartes</dt><dd>Firecrawl.</dd></div>
+        <div><dt>Leitura de notas, listas e encartes</dt><dd>Google Gemini.</dd></div>
+        <div><dt>Preços e lojas</dt><dd>PreçoMelhor, SerpApi, Open Food Facts e OpenStreetMap.</dd></div>
+        <div><dt>Endereços e CEP</dt><dd>Nominatim e BrasilAPI.</dd></div>
+        <div><dt>Rotas</dt><dd>OpenRouteService, com estimativa em linha reta como alternativa.</dd></div>
+      </dl>
+    </div>
+  </section>
+
+  <section class="close" aria-labelledby="fim">
+    <div class="wrap">
+      <div class="section-head" style="margin-bottom:0">
+        <h2 id="fim">Veja quanto a sua lista custa por perto</h2>
+        <p class="lead">Leva menos de um minuto para montar a primeira lista.</p>
+      </div>
+      <div class="actions">
+        <a class="btn btn-primary" href="https://frontlistaesperta.vercel.app">Montar minha lista</a>
+        <a class="btn btn-ghost" href="https://frontlistaesperta.vercel.app/merchant/onboarding">Tenho uma loja</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <nav aria-label="Links">
+      <a href="https://frontlistaesperta.vercel.app">App</a>
+      <a href="https://github.com/samirdourado/lista_esperta">GitHub</a>
+      <a href="https://frontlistaesperta.vercel.app/?painel=como-calculamos">Como calculamos</a>
+      <a href="https://www.firecrawl.dev">Firecrawl</a>
+    </nav>
+    <p>Preços de supermercados por <a href="https://www.precomelhor.com.br">PreçoMelhor</a>. Mapas © colaboradores do <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>.</p>
+    <p>Lista Esperta, projeto feito para um hackathon patrocinado pelo Firecrawl.</p>
+  </div>
+</footer>
+</body>
+</html>
